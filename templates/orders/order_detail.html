@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Order #{{ object.pk }}</h2>
+<p>Status: <strong>{{ object.get_status_display }}</strong></p>
+<p>{{ object.description }}</p>
+<h4>Milestones</h4>
+<ul>{% for m in object.milestones.all %}<li>{{ m.title }} - ${{ m.amount }} {% if m.is_completed %}✅{% endif %}</li>{% empty %}<li>No milestones</li>{% endfor %}</ul>
+{% endblock %}

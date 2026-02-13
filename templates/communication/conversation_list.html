@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Messages</h2>
+<ul>{% for c in conversations %}<li><a href="{% url 'communication:conversation_detail' c.pk %}">Conversation #{{ c.pk }}</a></li>{% empty %}<li>No conversations</li>{% endfor %}</ul>
+{% endblock %}

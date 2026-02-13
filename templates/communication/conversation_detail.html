@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Conversation #{{ object.pk }}</h2>
+{% for m in object.messages.all %}
+<div class="card mb-2"><div class="card-body"><strong>{{ m.sender.username }}</strong>: {{ m.content }} <small class="text-muted">{{ m.created_at }}</small></div></div>
+{% empty %}<p>No messages yet.</p>{% endfor %}
+{% endblock %}

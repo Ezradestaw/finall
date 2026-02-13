@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Withdrawal Requests</h2>
+<ul>{% for w in withdrawals %}<li>${{ w.amount }} via {{ w.method }} ({{ w.get_status_display }})</li>{% empty %}<li>No withdrawals</li>{% endfor %}</ul>
+{% endblock %}

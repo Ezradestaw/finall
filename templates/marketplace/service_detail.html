@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-8">
+    <h2>{{ object.title }}</h2>
+    <p>{{ object.description }}</p>
+    <p>Category: {{ object.category }} | Delivery: {{ object.delivery_time_days }} day(s)</p>
+    <p>Tags: {{ object.tags }}</p>
+  </div>
+  <div class="col-md-4">
+    <div class="card"><div class="card-body">
+      <h4>${{ object.price }}</h4>
+      <p>{{ object.get_price_type_display }}</p>
+      <p>Freelancer: {{ object.freelancer.username }}</p>
+      <a href="/orders/" class="btn btn-success w-100">Order Now</a>
+    </div></div>
+  </div>
+</div>
+{% endblock %}

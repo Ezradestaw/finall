@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Analytics</h2>
+<ul>
+  <li>Total orders: {{ total_orders }}</li>
+  <li>Completed orders: {{ completed_orders }}</li>
+  <li>Active users: {{ active_users }}</li>
+  <li>Platform revenue (fees): ${{ platform_revenue }}</li>
+</ul>
+<h3>Top Freelancers</h3>
+<ul>{% for f in top_freelancers %}<li>{{ f.freelancer__username }} - {{ f.avg_rating|floatformat:1 }} ({{ f.reviews_count }} reviews)</li>{% endfor %}</ul>
+{% endblock %}
