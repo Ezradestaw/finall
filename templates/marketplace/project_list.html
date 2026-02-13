@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Open Projects</h2>
+{% for p in projects %}
+<div class="card mb-2"><div class="card-body"><h5>{{ p.title }}</h5><p>{{ p.description|truncatewords:24 }}</p><small>Budget: {{ p.budget_min }} - {{ p.budget_max }}</small></div></div>
+{% empty %}
+<p>No projects open yet.</p>
+{% endfor %}
+{% endblock %}

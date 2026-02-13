@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Dashboard</h2>
+<div class="row g-3">
+  <div class="col-md-3"><div class="stat">Client Orders: {{ client_orders }}</div></div>
+  <div class="col-md-3"><div class="stat">Freelancer Orders: {{ freelancer_orders }}</div></div>
+  <div class="col-md-3"><div class="stat">Services: {{ services }}</div></div>
+  <div class="col-md-3"><div class="stat">Avg Rating: {{ avg_rating|floatformat:1 }}</div></div>
+</div>
+<div class="mt-3 d-flex gap-2">
+<a class="btn btn-primary" href="/services/new/">Create Service</a>
+<a class="btn btn-outline-primary" href="/services/projects/new/">Post Project</a>
+<a class="btn btn-outline-secondary" href="/messages/notifications/">Notifications</a>
+</div>
+{% endblock %}

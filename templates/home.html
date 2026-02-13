@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero p-5 rounded-4 mb-4">
+  <h1>Complete Freelance Marketplace Blueprint in Django</h1>
+  <p>Clients hire top freelancers for services or custom projects with escrow, milestones, chat, and reviews.</p>
+  <a class="btn btn-primary" href="/services/">Explore Services</a>
+  <a class="btn btn-outline-primary" href="/services/projects/new/">Post a Project</a>
+</section>
+<div class="row g-4">
+  {% for service in featured_services %}
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h5>{{ service.title }}</h5><p>{{ service.description|truncatewords:18 }}</p>
+    <p><strong>${{ service.price }}</strong> · {{ service.get_price_type_display }}</p>
+    <a href="/services/{{ service.id }}/" class="btn btn-sm btn-dark">Details</a>
+  </div></div></div>
+  {% empty %}
+  <p>No featured services yet. Create one from your dashboard.</p>
+  {% endfor %}
+</div>
+{% endblock %}

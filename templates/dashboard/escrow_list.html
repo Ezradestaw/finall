@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Escrow Transactions</h2>
+<ul>{% for t in transactions %}<li>Order #{{ t.order_id }}: ${{ t.amount }} | Fee: ${{ t.platform_fee }} | Released: {{ t.is_released }}</li>{% empty %}<li>No transactions</li>{% endfor %}</ul>
+{% endblock %}

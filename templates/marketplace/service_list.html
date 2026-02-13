@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Find Services</h2>
+<form method="get" class="row g-2 mb-3">
+  <div class="col-md-4"><input class="form-control" name="q" placeholder="Search by title, skill, tags"></div>
+  <div class="col-md-3"><select class="form-select" name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</select></div>
+  <div class="col-md-3"><input class="form-control" name="max_price" type="number" placeholder="Max price"></div>
+  <div class="col-md-2"><button class="btn btn-dark w-100">Filter</button></div>
+</form>
+<div class="row g-3">
+  {% for s in services %}
+  <div class="col-md-4"><div class="card h-100"><div class="card-body">
+    <h5>{{ s.title }}</h5>
+    <p>{{ s.description|truncatewords:16 }}</p>
+    <p>${{ s.price }} · ⭐ {{ s.rating }}</p>
+    <a href="{% url 'marketplace:service_detail' s.pk %}" class="btn btn-sm btn-primary">View</a>
+  </div></div></div>
+  {% endfor %}
+</div>
+{% endblock %}
